@@ -1,0 +1,9 @@
+line-length = 100
+extend-exclude = [".venv"]
+
+[lint]
+select = ["E", "F"]
+ignore = ["E501"]
+
+[lint.per-file-ignores]
+"__init__.py" = ["F401"]

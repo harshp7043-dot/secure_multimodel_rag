@@ -3,9 +3,9 @@ import faiss
 import numpy as np
 from core.logger import get_logger
 
-log = get_logger()
-from rag.embeddings import embed_texts, embed_clip_text
 
+from rag.embeddings import embed_texts, embed_clip_text
+log = get_logger()
 
 class VectorStore:
 

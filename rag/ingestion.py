@@ -2,8 +2,7 @@
 import io
 import re
 import base64
-from core.logger import get_logger
-log = get_logger()
+
 import pymupdf as fitz
 from PIL import Image
 
@@ -17,8 +16,11 @@ from config import (
     CHUNK_SIZE,
     CHUNK_OVERLAP
 )
-
+from core.logger import get_logger
 from rag.embeddings import embed_image
+
+
+log = get_logger()
 
 
 MARKER = re.compile(r"CLASSIFICATION:\s*([A-Za-z]+)")

@@ -2,11 +2,10 @@
 import functools
 from core.logger import get_logger
 
-log = get_logger()
 import torch
 from transformers import CLIPProcessor, CLIPModel
 from sentence_transformers import SentenceTransformer
-
+log = get_logger()
 
 @functools.lru_cache(maxsize=1)
 def load_embedding_models():
