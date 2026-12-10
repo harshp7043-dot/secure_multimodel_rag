@@ -1,7 +1,9 @@
 
 import faiss
 import numpy as np
+from core.logger import get_logger
 
+log = get_logger()
 from rag.embeddings import embed_texts, embed_clip_text
 
 
@@ -52,11 +54,7 @@ class VectorStore:
         else:
             self.image_index = None
 
-        print(
-            f"Indexed {len(text_docs)} text chunks "
-            f"and {len(image_docs)} images."
-        )
-
+        log.debug(f"Indexed {len(text_docs)} text chunks and {len(image_docs)} images.")
     def search_text(self, query, k=8):
 
         if self.text_index is None:

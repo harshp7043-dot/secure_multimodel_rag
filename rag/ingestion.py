@@ -2,7 +2,8 @@
 import io
 import re
 import base64
-
+from core.logger import get_logger
+log = get_logger()
 import pymupdf as fitz
 from PIL import Image
 
@@ -86,7 +87,8 @@ def process_pdf(pdf_path=None):
         chunk_overlap=CHUNK_OVERLAP
     )
 
-    print(f"Processing PDF: {pdf_path}")
+
+    log.debug(f"Processing PDF: {pdf_path.name}")   
 
     doc = fitz.open(str(pdf_path))
 

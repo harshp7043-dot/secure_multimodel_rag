@@ -1,6 +1,8 @@
 
 import functools
+from core.logger import get_logger
 
+log = get_logger()
 import torch
 from transformers import CLIPProcessor, CLIPModel
 from sentence_transformers import SentenceTransformer
@@ -8,7 +10,7 @@ from sentence_transformers import SentenceTransformer
 
 @functools.lru_cache(maxsize=1)
 def load_embedding_models():
-    print("Loading embedding models...")
+    log.debug("Loading embedding models...")
 
     text_encoder = SentenceTransformer(
         "sentence-transformers/all-MiniLM-L6-v2"
